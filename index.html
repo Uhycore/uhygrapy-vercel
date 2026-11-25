@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Uhygrapy — Fotografer Wisuda</title>
     <meta name="description"
-        content="Uhygrapy — fotografer wisuda di Sidoarjo & Surabaya. Foto keluarga, foto berdua, foto sendiri, detail wisuda, dan paket harga." />
+        content="Uhygrapy — fotografer wisuda di Mojokerto, Sidoarjo & Surabaya. Foto keluarga, foto berdua, foto sendiri, detail wisuda, dan paket harga." />
 
     <!-- ====== FONTS ====== -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -650,104 +650,6 @@
             }
         }
 
-        /* ============ SERTIFIKAT ============ */
-        .cgrid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 22px;
-        }
-
-        .ccard {
-            width: 100%;
-            text-align: left;
-            color: var(--text);
-            font-family: inherit;
-            appearance: none;
-            -webkit-appearance: none;
-            border-radius: var(--radius);
-            overflow: hidden;
-            background: var(--bg-soft);
-            border: 1px solid var(--line);
-        }
-
-        .ccard.has-img {
-            cursor: zoom-in;
-            transition: border-color .25s ease, transform .25s ease;
-        }
-
-        .ccard.has-img:hover {
-            border-color: var(--accent-dim);
-            transform: translateY(-3px);
-        }
-
-        .ccard.has-img:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 2px;
-        }
-
-        .cimg {
-            aspect-ratio: 4 / 3;
-            overflow: hidden;
-        }
-
-        .cimg img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .cph {
-            aspect-ratio: 4 / 3;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            border: 1px dashed var(--line);
-            border-radius: var(--radius);
-            color: var(--muted);
-        }
-
-        .cph svg {
-            width: 34px;
-            height: 34px;
-            stroke: var(--muted);
-            opacity: .85;
-        }
-
-        .cph span {
-            font-size: 12.5px;
-            letter-spacing: .03em;
-        }
-
-        .cmeta {
-            padding: 15px 16px 17px;
-        }
-
-        .cmeta .cevent {
-            font-size: 10px;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            color: var(--accent);
-            display: block;
-            margin-bottom: 6px;
-        }
-
-        .cmeta h4 {
-            margin: 0;
-            color: var(--text);
-            font-family: "Space Grotesk", sans-serif;
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        .cmeta .cach {
-            margin: 8px 0 0;
-            color: var(--muted);
-            font-size: 12.5px;
-        }
-
         /* ============ KALENDER KETERSEDIAAN ============ */
         .cal-wrap {
             max-width: 420px;
@@ -1334,10 +1236,6 @@
         const PHOTOS = [
             { src: "image/sendiri1.jpg", cat: "foto", title: "Foto Wisuda" },
             { src: "image/sendiri2.jpg", cat: "foto", title: "Foto Wisuda" },
-            { src: "image/sendiri3.jpg", cat: "foto", title: "Foto Wisuda" },
-            { src: "image/sendiri4.jpg", cat: "foto", title: "Foto Wisuda" },
-            { src: "image/sendiri5.jpg", cat: "foto", title: "Foto Wisuda" },
-            { src: "image/sendiri6.jpg", cat: "foto", title: "Foto Wisuda" },
         ];
 
         /* --- 4) URUTAN & TEKS SECTION FOTO --- */
@@ -1408,13 +1306,6 @@
             },
         ];
 
-        /* --- 7) SERTIFIKAT & PENGHARGAAN --- */
-        const CERTS = [
-            { image: "sertifikat/sertifikat1.jpg", title: "Juara 1 Creative Competition", event: "CIVIL DAYS 2026", year: "2026", achievement: "Juara 1" },
-            { image: "sertifikat/sertifikat2.jpg", title: "Juara 1 Lomba Fotografi Nasional", event: "RAKERNAS INDOCEISS 2026", year: "2026", achievement: "Juara 1" },
-            { image: "sertifikat/sertifikat3.jpg", title: "Juara 2 Lomba Short Movie Nasional", event: "RAKERNAS INDOCEISS 2026", year: "2026", achievement: "Juara 2" },
-        ];
-
         /* --- 9) PRELOADER --- */
         (function preloadAssets() {
             const rootEl = document.documentElement;
@@ -1427,7 +1318,6 @@
 
             const assetUrls = [
                 ...PHOTOS.map(p => p.src),
-                ...CERTS.filter(c => c.image).map(c => c.image),
             ];
 
             const total = assetUrls.length;
@@ -1504,7 +1394,6 @@
         const pad2 = n => String(n).padStart(2, "0");
 
         const N_PKG = PHOTO_SECTIONS.length + 1;
-        const N_CERT = PHOTO_SECTIONS.length + 2;
 
         /* ---------- ADS / PROMO BANNER ---------- */
         (function renderAds() {
@@ -1526,7 +1415,6 @@
             { id: "kalender", label: "Kalender" },
             ...PHOTO_SECTIONS.map(s => ({ id: s.key, label: s.nav || s.label })),
             { id: "paket", label: "Paket Harga" },
-            { id: "sertifikat", label: "Sertifikat" },
         ];
         NAV.forEach(n => {
             const a = document.createElement("a");
@@ -1763,58 +1651,8 @@
             });
         })();
 
-        /* ---------- SECTION SERTIFIKAT ---------- */
-        (function renderCerts() {
-            const el = document.createElement("section");
-            el.className = "block";
-            el.id = "sertifikat";
-            el.innerHTML = `
-                <div class="sec-head">
-                    <span class="eyebrow">${pad2(N_CERT)} — Penghargaan</span>
-                    <h2>Sertifikat &amp; Penghargaan</h2>
-                    <p>Jejak kompetisi dan apresiasi sepanjang perjalanan.</p>
-                </div>
-                <div class="cgrid" id="cgrid"></div>`;
-            contentEl.appendChild(el);
-
-            const grid = el.querySelector("#cgrid");
-            const withImg = CERTS.filter(c => c.image);
-            const lbCerts = withImg.map(c => ({
-                _type: "image", src: c.image,
-                eyebrow: [c.event, c.year].filter(Boolean).join(" · "),
-                title: c.title, sub: c.achievement
-            }));
-
-            CERTS.forEach(c => {
-                const hasImg = !!c.image;
-                const card = document.createElement(hasImg ? "button" : "div");
-                card.className = "ccard" + (hasImg ? " has-img" : "");
-                if (hasImg) card.type = "button";
-                card.innerHTML = `
-                    ${hasImg
-                        ? `<div class="cimg"><img src="${esc(c.image)}" alt="${esc(c.title)}" loading="lazy" /></div>`
-                        : `<div class="cph">
-                                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/>
-                                    <path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>
-                                </svg>
-                                <span>Sertifikat segera ditambahkan</span>
-                           </div>`}
-                    <div class="cmeta">
-                        <span class="cevent">${esc([c.event, c.year].filter(Boolean).join(" · "))}</span>
-                        <h4>${esc(c.title)}</h4>
-                        ${c.achievement ? `<p class="cach">${esc(c.achievement)}</p>` : ""}
-                    </div>`;
-                if (hasImg) {
-                    const pos = withImg.indexOf(c);
-                    card.addEventListener("click", () => openLightbox(lbCerts, pos, "image"));
-                }
-                grid.appendChild(card);
-            });
-        })();
-
         /* =====================================================================
-           ================  LIGHTBOX (foto / video / sertifikat)  ============
+           ================  LIGHTBOX (foto / video)  ============
            ===================================================================== */
         const lb = document.getElementById("lb");
         const lbStage = document.getElementById("lbStage");
