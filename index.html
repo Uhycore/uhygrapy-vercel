@@ -12,28 +12,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet" />
 
     <style>
         :root {
-            --bg: #142033;
-            --bg-soft: #1c2c47;
-            --paper: #f4eee0;
-            --paper-soft: #ece3cf;
-            --line: #2c3c59;
-            --line-on-paper: #ddd0ae;
-            --text: #f4eee0;
-            --text-on-paper: #221a12;
-            --muted: #94a0bd;
-            --muted-on-paper: #776f5c;
-            --gold: #c9a235;
-            --gold-dim: #a3821f;
-            --maroon: #8a3030;
-            --maroon-dim: #6b2424;
+            --bg: #0a0a0a;
+            --bg-soft: #161616;
+            --line: #262626;
+            --text: #ffffff;
+            --muted: #8a8a8a;
+            --accent: #c22c2c;
+            --accent-dim: #8f1f1f;
             --wa: #25d366;
 
-            --radius: 10px;
+            --radius: 12px;
             --maxw: 1500px;
             --nav-h: 58px;
         }
@@ -50,7 +43,7 @@
             margin: 0;
             background: var(--bg);
             color: var(--text);
-            font-family: "Work Sans", system-ui, -apple-system, sans-serif;
+            font-family: "Inter", system-ui, -apple-system, sans-serif;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
@@ -61,8 +54,8 @@
             inset: 0;
             z-index: 0;
             pointer-events: none;
-            opacity: .035;
-            mix-blend-mode: overlay;
+            opacity: .018;
+            mix-blend-mode: multiply;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
@@ -101,7 +94,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 20px;
+            gap: 22px;
             background: var(--bg);
             transition: opacity .5s ease, visibility .5s ease;
         }
@@ -113,34 +106,18 @@
         }
 
         .pl-mark {
-            width: 44px;
-            height: 44px;
-            color: var(--gold);
-            opacity: .95;
-        }
-
-        .pl-tassel {
-            animation: swing 2.2s ease-in-out infinite;
-            transform-origin: 50% 8%;
-        }
-
-        @keyframes swing {
-
-            0%,
-            100% {
-                transform: rotate(-9deg);
-            }
-
-            50% {
-                transform: rotate(9deg);
-            }
+            width: 46px;
+            height: 46px;
+            color: var(--text);
+            opacity: .9;
+            animation: spin 1.6s linear infinite;
         }
 
         .pl-label {
-            font-size: 13px;
+            font-size: 11px;
+            letter-spacing: .26em;
+            text-transform: uppercase;
             color: var(--muted);
-            font-style: italic;
-            font-family: "Fraunces", serif;
         }
 
         .pl-bar-track {
@@ -154,16 +131,17 @@
         .pl-bar-fill {
             height: 100%;
             width: 0%;
-            background: var(--gold);
+            background: var(--accent);
             border-radius: 999px;
             transition: width .25s ease;
         }
 
         .pl-pct {
-            font-family: "Fraunces", serif;
+            font-family: "Space Grotesk", sans-serif;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 13px;
             color: var(--text);
+            letter-spacing: .02em;
         }
 
         .pl-count {
@@ -172,7 +150,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .pl-tassel {
+            .pl-mark {
                 animation: none;
             }
         }
@@ -184,7 +162,7 @@
             justify-content: space-between;
             gap: 18px;
             flex-wrap: wrap;
-            padding: 30px 0 18px;
+            padding: 30px 0 20px;
         }
 
         .brand {
@@ -194,11 +172,19 @@
             min-width: 0;
         }
 
-        .cap-mark {
-            width: 34px;
-            height: 34px;
+        .aperture {
+            width: 32px;
+            height: 32px;
             flex: none;
-            color: var(--gold);
+            color: var(--text);
+            opacity: .9;
+            animation: spin 34s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         .brand-txt {
@@ -209,22 +195,22 @@
         }
 
         .brand-name {
-            font-family: "Fraunces", serif;
-            font-weight: 600;
-            font-style: italic;
-            font-size: clamp(21px, 4.2vw, 27px);
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: clamp(21px, 4.2vw, 28px);
             letter-spacing: -.01em;
         }
 
         .brand-name b {
-            color: var(--gold);
-            font-weight: 600;
-            font-style: normal;
+            color: var(--text);
+            font-weight: 700;
         }
 
         .brand-tag {
-            margin-top: 5px;
-            font-size: 12px;
+            margin-top: 7px;
+            font-size: 10.5px;
+            letter-spacing: .26em;
+            text-transform: uppercase;
             color: var(--muted);
         }
 
@@ -241,22 +227,22 @@
             border: 1px solid var(--line);
             background: transparent;
             color: var(--text);
-            padding: 10px 16px;
+            padding: 10px 15px;
             border-radius: 999px;
             cursor: pointer;
             font-family: inherit;
             font-size: 13.5px;
             font-weight: 500;
-            transition: border-color .2s ease, color .2s ease, background .2s ease;
+            transition: border-color .2s ease, color .2s ease;
             text-decoration: none;
         }
 
         .btn:hover {
-            border-color: var(--gold-dim);
+            border-color: var(--accent-dim);
         }
 
         .btn:focus-visible {
-            outline: 2px solid var(--gold);
+            outline: 2px solid var(--accent);
             outline-offset: 2px;
         }
 
@@ -275,52 +261,51 @@
         }
 
         .btn-solid {
-            background: var(--gold);
-            border-color: var(--gold);
-            color: #221a12;
-            font-weight: 600;
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
         }
 
         .btn-solid:hover {
-            background: var(--gold-dim);
-            border-color: var(--gold-dim);
+            background: var(--accent-dim);
+            border-color: var(--accent-dim);
         }
 
         /* ============ HERO ============ */
         .hero {
-            padding: 30px 0 36px;
-            max-width: 680px;
+            padding: 34px 0 40px;
+            max-width: 720px;
         }
 
         .hero h1 {
             margin: 0;
-            font-family: "Fraunces", serif;
+            font-family: "Space Grotesk", sans-serif;
             font-weight: 600;
-            font-size: clamp(32px, 6vw, 54px);
-            line-height: 1.08;
-            letter-spacing: -.02em;
+            font-size: clamp(30px, 6vw, 56px);
+            line-height: 1.06;
+            letter-spacing: -.025em;
         }
 
-        .hero h1 i {
+        .hero h1 em {
             font-style: italic;
-            color: var(--gold);
+            color: var(--accent);
+            text-shadow: 0 0 16px color-mix(in srgb, var(--accent) 45%, transparent);
         }
 
         .hero p {
-            margin: 18px 0 0;
+            margin: 20px 0 0;
             color: var(--muted);
-            font-size: 15.5px;
+            font-size: 15px;
             line-height: 1.7;
-            max-width: 500px;
+            max-width: 520px;
         }
 
         /* ============ ADS BANNER (promo) ============ */
         .ads-banner {
             margin: 0 0 18px;
             padding: 18px 22px;
-            border: 1px solid var(--line);
-            border-left: 3px solid var(--gold);
-            background: var(--bg-soft);
+            border: 1px solid var(--accent-dim);
+            background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, var(--bg-soft)), var(--bg-soft));
             border-radius: var(--radius);
             display: flex;
             align-items: center;
@@ -337,15 +322,16 @@
         }
 
         .ads-label {
-            font-size: 12.5px;
-            color: var(--gold);
-            font-style: italic;
-            font-family: "Fraunces", serif;
+            font-size: 10px;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 600;
         }
 
         .ads-banner h3 {
             margin: 0;
-            font-family: "Fraunces", serif;
+            font-family: "Space Grotesk", sans-serif;
             font-size: clamp(16px, 2.6vw, 19px);
             font-weight: 600;
             letter-spacing: -.01em;
@@ -366,11 +352,11 @@
             display: flex;
             gap: 4px;
             padding: 12px 0;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             overflow-x: auto;
             scrollbar-width: none;
             white-space: nowrap;
-            background: color-mix(in srgb, var(--bg) 85%, transparent);
+            background: color-mix(in srgb, var(--bg) 82%, transparent);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--line);
         }
@@ -384,8 +370,9 @@
             flex: none;
             color: var(--muted);
             text-decoration: none;
-            font-size: 13.5px;
+            font-size: 12.5px;
             font-weight: 500;
+            letter-spacing: .02em;
             padding: 8px 14px;
             border-radius: 999px;
             transition: color .2s ease;
@@ -398,7 +385,7 @@
             right: 14px;
             bottom: 2px;
             height: 1.5px;
-            background: var(--gold);
+            background: var(--accent);
             transform: scaleX(0);
             transform-origin: left;
             transition: transform .25s ease;
@@ -409,7 +396,7 @@
         }
 
         .nav a:focus-visible {
-            outline: 2px solid var(--gold);
+            outline: 2px solid var(--accent);
             outline-offset: 2px;
         }
 
@@ -423,7 +410,7 @@
 
         /* ============ SECTION ============ */
         section.block {
-            padding: 60px 0;
+            padding: 66px 0;
             border-top: 1px solid var(--line);
             scroll-margin-top: calc(var(--nav-h) + 18px);
         }
@@ -433,24 +420,51 @@
         }
 
         .sec-head {
-            margin-bottom: 30px;
-            max-width: 620px;
+            margin-bottom: 34px;
+            max-width: 640px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 26px;
+            height: 1px;
+            background: var(--accent);
         }
 
         .sec-head h2 {
             margin: 0;
-            font-family: "Fraunces", serif;
+            font-family: "Space Grotesk", sans-serif;
             font-weight: 600;
-            font-size: clamp(27px, 4.4vw, 42px);
+            font-size: clamp(28px, 4.6vw, 46px);
             letter-spacing: -.02em;
-            line-height: 1.08;
+            line-height: 1.05;
         }
 
         .sec-head p {
-            margin: 14px 0 0;
+            margin: 16px 0 0;
             color: var(--muted);
             font-size: 14.5px;
             line-height: 1.7;
+        }
+
+        .sub-label {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: .01em;
+            color: var(--text);
+            margin: 8px 0 20px;
         }
 
         /* ============ MASONRY (foto) ============ */
@@ -483,10 +497,10 @@
 
         figcaption .cat {
             display: inline-block;
-            font-size: 12px;
-            color: var(--gold);
-            font-style: italic;
-            font-family: "Fraunces", serif;
+            font-size: 10px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--accent);
             margin-bottom: 5px;
         }
 
@@ -496,128 +510,144 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            padding: 54px 20px;
+            gap: 14px;
+            padding: 58px 20px;
             text-align: center;
             border: 1px dashed var(--line);
             border-radius: var(--radius);
             color: var(--muted);
         }
 
+        .empty-state .es-line {
+            width: 30px;
+            height: 1px;
+            background: var(--accent);
+        }
+
         .empty-state p {
             margin: 0;
             font-size: 14px;
-            font-family: "Fraunces", serif;
-            font-style: italic;
         }
 
         .empty-state b {
             color: var(--text);
             font-weight: 600;
-            font-style: normal;
         }
 
-        /* ============ PAKET HARGA (pricing) ============ */
+        /* ============ PAKET HARGA (pricing — minimalis, gaya editorial) ============ */
         .pkgrid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 0;
+            border-top: 1px solid var(--line);
         }
 
         .pkcard {
             position: relative;
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            padding: 30px 26px;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: var(--bg-soft);
+            gap: 16px;
+            padding: 40px 36px;
+            border-bottom: 1px solid var(--line);
+            border-right: 1px solid var(--line);
         }
 
-        .pkcard.featured {
-            border-color: var(--gold-dim);
-            background: linear-gradient(175deg, color-mix(in srgb, var(--gold) 10%, var(--bg-soft)), var(--bg-soft));
+        .pkgrid .pkcard:last-child {
+            border-right: none;
         }
 
         .pk-badge {
-            align-self: flex-start;
-            font-size: 11.5px;
-            color: #221a12;
-            background: var(--gold);
-            padding: 3px 10px;
-            border-radius: 999px;
+            font-size: 10px;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+            color: var(--accent);
             font-weight: 600;
         }
 
         .pk-name {
-            font-family: "Fraunces", serif;
-            font-size: clamp(22px, 2.6vw, 28px);
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(26px, 3vw, 34px);
             font-weight: 600;
-            font-style: italic;
             letter-spacing: -.01em;
-        }
-
-        .pk-dur {
-            font-size: 13px;
-            color: var(--muted);
-            margin-top: -8px;
-        }
-
-        .pk-list {
-            list-style: none;
-            margin: 6px 0 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            gap: 2px;
-        }
-
-        .pk-list li {
-            font-size: 14px;
-            color: var(--text);
-            padding: 9px 0;
-            border-top: 1px solid var(--line);
-            line-height: 1.5;
+            font-style: italic;
         }
 
         .pk-price-label {
             margin-top: 6px;
-            font-size: 12px;
+            font-size: 10.5px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
             color: var(--muted);
-            font-style: italic;
-            font-family: "Fraunces", serif;
         }
 
         .pk-price {
-            font-family: "Fraunces", serif;
-            font-size: clamp(28px, 3.6vw, 36px);
-            font-weight: 600;
-            color: var(--gold);
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(32px, 4vw, 44px);
+            font-weight: 700;
+            color: var(--text);
             line-height: 1.1;
         }
 
         .pk-price span {
             font-size: 13px;
             color: var(--muted);
-            font-weight: 400;
-            font-family: "Work Sans", sans-serif;
+            font-weight: 500;
             margin-left: 6px;
         }
 
+        .pk-dur {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .pk-list {
+            list-style: none;
+            margin: 10px 0 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .pk-list li {
+            font-size: 14px;
+            color: var(--text);
+            padding: 11px 0;
+            border-top: 1px solid var(--line);
+            line-height: 1.5;
+        }
+
+        .pk-list li:last-child {
+            border-bottom: 1px solid var(--line);
+        }
+
         .pk-cta {
-            margin-top: 6px;
-            justify-content: center;
-            text-align: center;
-            border-color: var(--line);
+            align-self: flex-start;
+            margin-top: 20px;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            border-bottom: 1px solid var(--text);
+            padding: 0 0 2px;
+            font-size: 13px;
+        }
+
+        .pk-cta:hover {
+            color: var(--accent);
+            border-color: var(--accent);
         }
 
         .pk-note {
-            margin-top: -6px;
-            font-size: 12px;
+            margin-top: -8px;
+            font-size: 11.5px;
             font-style: italic;
             color: var(--muted);
+        }
+
+        @media (max-width: 640px) {
+            .pkgrid .pkcard {
+                border-right: none;
+            }
         }
 
         /* ============ KALENDER KETERSEDIAAN ============ */
@@ -641,11 +671,11 @@
             }
 
             .cal-dow {
-                font-size: 12.5px;
+                font-size: 12px;
             }
 
             .cal-head h3 {
-                font-size: 20px;
+                font-size: 19px;
             }
 
             .cal-nav button {
@@ -670,10 +700,9 @@
 
         .cal-head h3 {
             margin: 0;
-            font-family: "Fraunces", serif;
-            font-size: 17px;
-            font-weight: 600;
-            font-style: italic;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 16px;
+            font-weight: 600
         }
 
         .cal-nav {
@@ -695,7 +724,7 @@
         }
 
         .cal-nav button:hover {
-            border-color: var(--gold-dim)
+            border-color: var(--accent-dim)
         }
 
         .cal-nav button:disabled {
@@ -711,7 +740,9 @@
 
         .cal-dow {
             text-align: center;
-            font-size: 11.5px;
+            font-size: 10.5px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
             color: var(--muted);
             padding-bottom: 4px
         }
@@ -742,20 +773,20 @@
         }
 
         .cal-cell.booked {
-            background: color-mix(in srgb, var(--maroon) 32%, var(--bg-soft));
-            border: 1px solid var(--maroon-dim);
+            background: color-mix(in srgb, var(--accent) 24%, var(--bg-soft));
+            border: 1px solid var(--accent-dim);
             color: var(--text)
         }
 
         .cal-cell.today {
-            box-shadow: 0 0 0 1.5px var(--gold) inset
+            box-shadow: 0 0 0 1.5px var(--accent) inset
         }
 
         .cal-dot {
             width: 4px;
             height: 4px;
             border-radius: 999px;
-            background: var(--gold);
+            background: var(--accent);
             margin-top: 3px
         }
 
@@ -786,8 +817,8 @@
         }
 
         .cal-swatch.booked {
-            background: color-mix(in srgb, var(--maroon) 32%, var(--bg-soft));
-            border: 1px solid var(--maroon-dim)
+            background: color-mix(in srgb, var(--accent) 24%, var(--bg-soft));
+            border: 1px solid var(--accent-dim)
         }
 
         .cal-loading,
@@ -813,7 +844,7 @@
             display: none;
             align-items: center;
             justify-content: center;
-            background: rgba(10, 8, 4, .78);
+            background: rgba(6, 6, 6, .78);
             backdrop-filter: blur(4px);
             padding: 20px
         }
@@ -851,14 +882,13 @@
         }
 
         .cal-modal-close:hover {
-            border-color: var(--gold-dim)
+            border-color: var(--accent-dim)
         }
 
         .cal-modal-date {
-            font-family: "Fraunces", serif;
+            font-family: "Space Grotesk", sans-serif;
             font-weight: 600;
-            font-style: italic;
-            font-size: 17px;
+            font-size: 16px;
             margin: 0 0 14px;
             padding-right: 20px
         }
@@ -898,7 +928,7 @@
             display: none;
             align-items: center;
             justify-content: center;
-            background: rgba(10, 8, 4, .95);
+            background: rgba(6, 6, 6, .95);
             backdrop-filter: blur(6px);
         }
 
@@ -959,10 +989,10 @@
         }
 
         .lb-cap .cat {
-            color: var(--gold);
-            font-style: italic;
-            font-family: "Fraunces", serif;
-            font-size: 12px;
+            color: var(--accent);
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            font-size: 10px;
         }
 
         .lb-btn {
@@ -987,7 +1017,7 @@
         }
 
         .lb-btn:focus-visible {
-            outline: 2px solid var(--gold);
+            outline: 2px solid var(--accent);
             outline-offset: 2px;
         }
 
@@ -1019,7 +1049,7 @@
             z-index: 30;
             max-width: var(--maxw);
             margin: 0 auto;
-            background: color-mix(in srgb, var(--bg) 92%, transparent);
+            background: color-mix(in srgb, var(--bg) 90%, transparent);
             backdrop-filter: blur(10px);
             border-top: 1px solid var(--line);
             padding: 12px 26px;
@@ -1038,7 +1068,7 @@
         }
 
         footer a:hover {
-            color: var(--gold);
+            color: var(--accent);
         }
 
         .footer-links {
@@ -1073,6 +1103,12 @@
                 opacity: 1;
                 transform: none;
             }
+
+            .hero h1 em,
+            .nav a.active::after {
+                box-shadow: none !important;
+                text-shadow: none !important;
+            }
         }
     </style>
 </head>
@@ -1082,11 +1118,10 @@
     <div id="preloader" role="status" aria-live="polite">
         <svg class="pl-mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"
             aria-hidden="true">
-            <path d="M50 20 L92 38 L50 56 L8 38 Z" stroke-linejoin="round" />
-            <path class="pl-tassel" d="M78 42 V68 M78 68 L70 78 M78 68 L86 78" stroke-linecap="round" />
-            <path d="M8 38 V58" stroke-linecap="round" />
+            <circle cx="50" cy="50" r="40" />
+            <path d="M50 10 L68 41 H32 Z M90 50 L59 68 V32 Z M50 90 L32 59 H68 Z M10 50 L41 32 V68 Z" />
         </svg>
-        <span class="pl-label">Menyiapkan galeri wisuda…</span>
+        <span class="pl-label">Menyiapkan galeri</span>
         <div class="pl-bar-track">
             <div class="pl-bar-fill" id="plBarFill"></div>
         </div>
@@ -1099,15 +1134,13 @@
         <!-- ================= HEADER ================= -->
         <header>
             <div class="brand">
-                <svg class="cap-mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"
-                    stroke-linejoin="round" stroke-linecap="round">
-                    <path d="M50 20 L92 38 L50 56 L8 38 Z" />
-                    <path d="M28 46 V66 Q50 78 72 66 V46" />
-                    <path d="M82 42 V66" />
+                <svg class="aperture" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5">
+                    <circle cx="50" cy="50" r="40" />
+                    <path d="M50 10 L68 41 H32 Z M90 50 L59 68 V32 Z M50 90 L32 59 H68 Z M10 50 L41 32 V68 Z" />
                 </svg>
                 <div class="brand-txt">
                     <div class="brand-name">Uhy<b>grapy</b></div>
-                    <div class="brand-tag">Fotografer wisuda</div>
+                    <div class="brand-tag">Fotografer Wisuda</div>
                 </div>
             </div>
 
@@ -1134,9 +1167,9 @@
 
         <!-- ================= HERO ================= -->
         <section class="hero">
-            <h1>Satu hari wisuda, <i>sekali diabadikan selamanya</i>.</h1>
-            <p>Sidoarjo & Surabaya — fotografer khusus hari wisuda: foto keluarga, foto berdua, foto sendiri,
-                sampai detail toga. Slot terbatas tiap musim wisuda, jadi booking lebih awal ya.</p>
+            <h1>Momen wisudamu, <em>diabadikan selamanya</em>.</h1>
+            <p>Sidoarjo & Surabaya — fotografer khusus wisuda: foto keluarga, foto berdua, foto sendiri,
+                sampai detail toga. Booking sekarang, slot terbatas!</p>
         </section>
 
         <!-- ================= ADS / PROMO BANNER ================= -->
@@ -1190,10 +1223,10 @@
         /* --- 2) ADS / PROMO BANNER — set enabled:false untuk mematikan --- */
         const ADS = {
             enabled: true,
-            label: "Promo musim wisuda",
-            heading: "Open booking wisuda 2026 — slot terbatas",
+            label: "Promo Wisuda",
+            heading: "Open Booking Wisuda 2026 — Slot Terbatas!",
             text: "Booking sekarang sebelum musim wisuda ramai dan dapatkan harga spesial.",
-            ctaText: "Chat & booking",
+            ctaText: "Chat & Booking",
         };
 
         /* --- 3) FOTO ---
@@ -1209,13 +1242,13 @@
 
         /* --- 4) URUTAN & TEKS SECTION FOTO --- */
         const PHOTO_SECTIONS = [
-            { key: "foto", label: "Galeri foto", intro: "Hasil foto sesi wisuda." },
+            { key: "foto", label: "Galeri Foto", intro: "Hasil foto sesi wisuda." },
         ];
 
         /* --- 5) PAKET HARGA — edit nama, harga, durasi & isi paket di sini ---
            Field opsional per item:
              unit : satuan harga (default "sesi")
-             cta  : teks tombol (default "Booking paket ini")
+             cta  : teks tombol (default "Booking Paket Ini →")
              verb : kata di pesan WhatsApp (default "booking")
         */
         const PACKAGES = [
@@ -1262,7 +1295,7 @@
                 name: "Jasa Edit Foto",
                 price: "2.500",
                 unit: "foto",
-                cta: "Pesan jasa edit",
+                cta: "Pesan Jasa Edit →",
                 verb: "pesan",
                 duration: "Add-on / bisa tanpa sesi foto",
                 includes: [
@@ -1362,6 +1395,8 @@
         const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
         const pad2 = n => String(n).padStart(2, "0");
 
+        const N_PKG = PHOTO_SECTIONS.length + 1;
+
         /* ---------- ADS / PROMO BANNER ---------- */
         (function renderAds() {
             if (!ADS || !ADS.enabled) return;
@@ -1373,7 +1408,7 @@
                         <h3>${esc(ADS.heading)}</h3>
                         <p>${esc(ADS.text)}</p>
                     </div>
-                    <a class="btn btn-solid" href="${waHref}" target="_blank" rel="noopener">${esc(ADS.ctaText || "Booking sekarang")}</a>
+                    <a class="btn btn-solid" href="${waHref}" target="_blank" rel="noopener">${esc(ADS.ctaText || "Booking Sekarang")}</a>
                 </div>`;
         })();
 
@@ -1381,7 +1416,7 @@
         const NAV = [
             { id: "kalender", label: "Kalender" },
             ...PHOTO_SECTIONS.map(s => ({ id: s.key, label: s.nav || s.label })),
-            { id: "paket", label: "Paket harga" },
+            { id: "paket", label: "Paket Harga" },
         ];
         NAV.forEach(n => {
             const a = document.createElement("a");
@@ -1403,7 +1438,7 @@
         }
 
         /* ---------- render 1 section foto ---------- */
-        function renderPhotoSection(sec) {
+        function renderPhotoSection(sec, num) {
             const items = PHOTOS.filter(p => p.cat === sec.key);
             const el = document.createElement("section");
             el.className = "block";
@@ -1411,12 +1446,13 @@
 
             let inner = `
                 <div class="sec-head">
+                    <span class="eyebrow">${pad2(num)} — ${esc(sec.label)}</span>
                     <h2>${esc(sec.label)}</h2>
                     <p>${esc(sec.intro)}</p>
                 </div>`;
             inner += items.length
                 ? `<div class="grid"></div>`
-                : `<div class="empty-state"><p>Karya <b>${esc(sec.label)}</b> segera hadir.</p></div>`;
+                : `<div class="empty-state"><span class="es-line"></span><p>Karya <b>${esc(sec.label)}</b> segera hadir.</p></div>`;
             el.innerHTML = inner;
             contentEl.appendChild(el);
 
@@ -1430,7 +1466,8 @@
             el.id = "kalender";
             el.innerHTML = `
                 <div class="sec-head">
-                    <h2>Kalender ketersediaan</h2>
+                    <span class="eyebrow">Jadwal</span>
+                    <h2>Kalender Ketersediaan</h2>
                     <p>Cek tanggal yang masih kosong. Tanggal penuh bukan berarti nggak bisa sama sekali — klik tanggal untuk melihat jam yang masih kosong. Jangan lupa chat admin dulu buat konfirmasi.</p>
                 </div>
                 <div class="cal-wrap">
@@ -1574,7 +1611,7 @@
         })();
 
         /* ---------- SECTION FOTO ---------- */
-        PHOTO_SECTIONS.forEach(sec => renderPhotoSection(sec));
+        PHOTO_SECTIONS.forEach((sec, i) => renderPhotoSection(sec, i + 1));
 
         /* ---------- SECTION PAKET HARGA ---------- */
         (function renderPackages() {
@@ -1584,12 +1621,13 @@
 
             let inner = `
                 <div class="sec-head">
-                    <h2>Paket harga</h2>
+                    <span class="eyebrow">${pad2(N_PKG)} — Harga</span>
+                    <h2>Paket Harga</h2>
                     <p>Pilih paket sesuai kebutuhan sesi wisudamu. Semua harga bisa disesuaikan — chat dulu untuk konfirmasi jadwal.</p>
                 </div>`;
             inner += PACKAGES.length
                 ? `<div class="pkgrid" id="pkgrid"></div>`
-                : `<div class="empty-state"><p>Daftar <b>paket harga</b> segera hadir.</p></div>`;
+                : `<div class="empty-state"><span class="es-line"></span><p>Daftar <b>paket harga</b> segera hadir.</p></div>`;
             el.innerHTML = inner;
             contentEl.appendChild(el);
 
@@ -1607,9 +1645,9 @@
                     <ul class="pk-list">
                         ${pkg.includes.map(i => `<li>${esc(i)}</li>`).join("")}
                     </ul>
-                    <div class="pk-price-label">Harga</div>
+                    <div class="pk-price-label">Price</div>
                     <div class="pk-price">Rp${esc(pkg.price)}<span>/${esc(pkg.unit || "sesi")}</span></div>
-                    <a class="btn pk-cta" href="${waHref}" target="_blank" rel="noopener">${esc(pkg.cta || "Booking paket ini")}</a>
+                    <a class="btn pk-cta" href="${waHref}" target="_blank" rel="noopener">${esc(pkg.cta || "Booking Paket Ini →")}</a>
                     ${pkg.note ? `<span class="pk-note">${esc(pkg.note)}</span>` : ""}`;
                 grid.appendChild(card);
             });
